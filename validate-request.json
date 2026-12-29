@@ -1,0 +1,7 @@
+{
+  "profile": "claim",
+  "document": {
+    "format": "json",
+    "data": "[{\"record_id\":\"demo-claim-001\",\"reference_id\":\"DEMO-REF-001\",\"counterparty_id\":\"demo-supplier-001\",\"date\":\"2026-11-15\",\"currency\":\"USD\",\"kind\":\"charge\",\"total\":\"105.00\",\"net\":\"100.00\",\"tax\":\"5.00\"},{\"record_id\":\"demo-claim-002\",\"reference_id\":\"DEMO-REF-002\",\"counterparty_id\":\"demo-supplier-001\",\"date\":\"2026-02-30\",\"currency\":\"USD\",\"kind\":\"charge\",\"total\":\"105.00\",\"net\":\"100.00\",\"tax\":\"5.00\"}]"
+  }
+}

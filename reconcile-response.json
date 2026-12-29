@@ -1,0 +1,91 @@
+{
+  "version": "0.3.2-finance-pilot-b-local",
+  "containsRawValues": false,
+  "dataModified": false,
+  "paymentAuthorized": false,
+  "automaticPosting": false,
+  "taxCorrectnessVerified": false,
+  "manualReviewRequired": true,
+  "spreadsheetExportSafetyVerified": false,
+  "status": "DIFFERENCES_FOUND",
+  "matchingPolicy": "EXACT_UNIQUE_REFERENCE_ONLY",
+  "containsComputedDelta": false,
+  "reviewAudit": {
+    "profile": "FINANCE_PAIR_V1",
+    "evidenceScope": "SUPPLIED_ROWS_ONLY",
+    "claimRows": 1,
+    "statementRows": 1,
+    "referenceGroups": 1,
+    "alignedGroups": 0,
+    "knownDifferenceCount": 1,
+    "unknownGroups": 0,
+    "sourceErrorCount": 0,
+    "detailsTruncated": false,
+    "sourceAuthenticityVerified": false,
+    "coverageIndependentlyVerified": false,
+    "crossBatchHistoryApplied": false,
+    "auditSigned": false,
+    "spreadsheetExportSafetyVerified": false,
+    "signedMoneyLiteralCount": 0,
+    "summaryDigest": "d84c91bfa19deed12b3e0516a24c88937b31a1cf2aeda320a964be72665a582a"
+  },
+  "claim": {
+    "available": true,
+    "profile": "claim",
+    "rows": 1,
+    "signedMoneyLiteralCount": 0,
+    "spreadsheetExportSafetyVerified": false,
+    "valid": true,
+    "invalidRows": 0,
+    "suspectedDuplicateRows": 0,
+    "errors": 0,
+    "warnings": 0,
+    "counts": {},
+    "diagnostics": [],
+    "diagnosticsTruncated": false
+  },
+  "statement": {
+    "available": true,
+    "profile": "statement",
+    "rows": 1,
+    "signedMoneyLiteralCount": 0,
+    "spreadsheetExportSafetyVerified": false,
+    "valid": true,
+    "invalidRows": 0,
+    "suspectedDuplicateRows": 0,
+    "errors": 0,
+    "warnings": 0,
+    "counts": {},
+    "diagnostics": [],
+    "diagnosticsTruncated": false
+  },
+  "referenceGroups": 1,
+  "alignedGroups": 0,
+  "unknownGroups": 0,
+  "knownDifferenceCount": 1,
+  "diagnosticCount": 1,
+  "diagnosticCounts": {
+    "FIN_TOTAL_DIFFERENCE": 1
+  },
+  "diagnostics": [
+    {
+      "severity": "difference",
+      "code": "FIN_TOTAL_DIFFERENCE",
+      "hint": "Review exact same-currency gross difference at these fields and independently confirm source documents.",
+      "claim": {
+        "row": 1,
+        "field": 7,
+        "fieldBasis": "source"
+      },
+      "statement": {
+        "row": 1,
+        "field": 7,
+        "fieldBasis": "source"
+      },
+      "direction": "STATEMENT_HIGHER"
+    }
+  ],
+  "diagnosticsTruncated": false,
+  "alignedLinks": [],
+  "alignedLinksTruncated": false
+}

@@ -1,0 +1,34 @@
+{
+  "version": "0.3.2-finance-pilot-b-local",
+  "containsRawValues": false,
+  "dataModified": false,
+  "paymentAuthorized": false,
+  "automaticPosting": false,
+  "taxCorrectnessVerified": false,
+  "manualReviewRequired": true,
+  "spreadsheetExportSafetyVerified": false,
+  "status": "ISSUES_FOUND",
+  "available": true,
+  "profile": "claim",
+  "rows": 2,
+  "signedMoneyLiteralCount": 0,
+  "valid": false,
+  "invalidRows": 1,
+  "suspectedDuplicateRows": 0,
+  "errors": 1,
+  "warnings": 0,
+  "counts": {
+    "DATE_INVALID_CALENDAR": 1
+  },
+  "diagnostics": [
+    {
+      "severity": "error",
+      "code": "DATE_INVALID_CALENDAR",
+      "row": 2,
+      "field": 4,
+      "hint": "Correct the actual calendar date, including leap year and month length.",
+      "fieldBasis": "source"
+    }
+  ],
+  "diagnosticsTruncated": false
+}

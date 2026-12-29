@@ -1,0 +1,448 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "VITAJU ImportGuard FinancePilot — Documentation Preview",
+    "version": "preview-0.1",
+    "description": "Display only. No actual hosted endpoint, subscription, credential or production service. The example.invalid domain is reserved and non-operational."
+  },
+  "servers": [
+    {
+      "url": "https://example.invalid",
+      "description": "Non-operational placeholder only — DO NOT SEND REQUESTS"
+    }
+  ],
+  "x-preview-only": true,
+  "x-service-available": false,
+  "paths": {
+    "/v2/finance/validate": {
+      "post": {
+        "summary": "Illustrative single document validation",
+        "description": "Documentation preview only. This operation is not hosted and cannot be executed. Synthetic example captured locally.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "profile",
+                  "document"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "profile": {
+                    "type": "string",
+                    "enum": [
+                      "claim",
+                      "statement"
+                    ]
+                  },
+                  "document": {
+                    "type": "object",
+                    "required": [
+                      "format",
+                      "data"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "format": {
+                        "type": "string",
+                        "enum": [
+                          "csv",
+                          "json"
+                        ]
+                      },
+                      "data": {
+                        "type": "string",
+                        "description": "Synthetic CSV or serialized JSON rows only for this documentation example."
+                      },
+                      "columns": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "string"
+                        },
+                        "description": "Explicit source column mappings; no inferred mapping."
+                      }
+                    }
+                  }
+                }
+              },
+              "example": {
+                "profile": "claim",
+                "document": {
+                  "format": "json",
+                  "data": "[{\"record_id\":\"demo-claim-001\",\"reference_id\":\"DEMO-REF-001\",\"counterparty_id\":\"demo-supplier-001\",\"date\":\"2026-11-15\",\"currency\":\"USD\",\"kind\":\"charge\",\"total\":\"105.00\",\"net\":\"100.00\",\"tax\":\"5.00\"},{\"record_id\":\"demo-claim-002\",\"reference_id\":\"DEMO-REF-002\",\"counterparty_id\":\"demo-supplier-001\",\"date\":\"2026-02-30\",\"currency\":\"USD\",\"kind\":\"charge\",\"total\":\"105.00\",\"net\":\"100.00\",\"tax\":\"5.00\"}]"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Illustrative local analysis result, not a successful business transaction.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "containsRawValues",
+                    "dataModified",
+                    "paymentAuthorized",
+                    "automaticPosting",
+                    "manualReviewRequired"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "containsRawValues": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "dataModified": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "paymentAuthorized": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "automaticPosting": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "manualReviewRequired": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "diagnostics": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "code": {
+                            "type": "string"
+                          },
+                          "severity": {
+                            "type": "string"
+                          },
+                          "hint": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": true
+                      }
+                    }
+                  },
+                  "additionalProperties": true
+                },
+                "example": {
+                  "version": "0.3.2-finance-pilot-b-local",
+                  "containsRawValues": false,
+                  "dataModified": false,
+                  "paymentAuthorized": false,
+                  "automaticPosting": false,
+                  "taxCorrectnessVerified": false,
+                  "manualReviewRequired": true,
+                  "spreadsheetExportSafetyVerified": false,
+                  "status": "ISSUES_FOUND",
+                  "available": true,
+                  "profile": "claim",
+                  "rows": 2,
+                  "signedMoneyLiteralCount": 0,
+                  "valid": false,
+                  "invalidRows": 1,
+                  "suspectedDuplicateRows": 0,
+                  "errors": 1,
+                  "warnings": 0,
+                  "counts": {
+                    "DATE_INVALID_CALENDAR": 1
+                  },
+                  "diagnostics": [
+                    {
+                      "severity": "error",
+                      "code": "DATE_INVALID_CALENDAR",
+                      "row": 2,
+                      "field": 4,
+                      "hint": "Correct the actual calendar date, including leap year and month length.",
+                      "fieldBasis": "source"
+                    }
+                  ],
+                  "diagnosticsTruncated": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input shape"
+          },
+          "413": {
+            "description": "Document or result exceeds local size limit"
+          },
+          "503": {
+            "description": "Public service unavailable"
+          }
+        }
+      }
+    },
+    "/v2/finance/reconcile": {
+      "post": {
+        "summary": "Illustrative exact-reference reconciliation",
+        "description": "Documentation preview only. This operation is not hosted and cannot be executed. Synthetic example captured locally.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "claim",
+                  "statement"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "claim": {
+                    "type": "object",
+                    "required": [
+                      "format",
+                      "data"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "format": {
+                        "type": "string",
+                        "enum": [
+                          "csv",
+                          "json"
+                        ]
+                      },
+                      "data": {
+                        "type": "string",
+                        "description": "Synthetic CSV or serialized JSON rows only for this documentation example."
+                      },
+                      "columns": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "string"
+                        },
+                        "description": "Explicit source column mappings; no inferred mapping."
+                      }
+                    }
+                  },
+                  "statement": {
+                    "type": "object",
+                    "required": [
+                      "format",
+                      "data"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "format": {
+                        "type": "string",
+                        "enum": [
+                          "csv",
+                          "json"
+                        ]
+                      },
+                      "data": {
+                        "type": "string",
+                        "description": "Synthetic CSV or serialized JSON rows only for this documentation example."
+                      },
+                      "columns": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "string"
+                        },
+                        "description": "Explicit source column mappings; no inferred mapping."
+                      }
+                    }
+                  },
+                  "includeComputedDelta": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Optional local-only derived same-currency delta; never source amounts."
+                  }
+                }
+              },
+              "example": {
+                "claim": {
+                  "format": "json",
+                  "data": "[{\"record_id\":\"demo-claim-001\",\"reference_id\":\"DEMO-REF-001\",\"counterparty_id\":\"demo-supplier-001\",\"date\":\"2026-11-15\",\"currency\":\"USD\",\"kind\":\"charge\",\"total\":\"105.00\",\"net\":\"100.00\",\"tax\":\"5.00\"}]"
+                },
+                "statement": {
+                  "format": "json",
+                  "data": "[{\"record_id\":\"demo-card-001\",\"reference_id\":\"DEMO-REF-001\",\"counterparty_id\":\"demo-supplier-001\",\"date\":\"2026-11-15\",\"currency\":\"USD\",\"kind\":\"charge\",\"total\":\"106.25\"}]"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Illustrative local analysis result, not a successful business transaction.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "containsRawValues",
+                    "dataModified",
+                    "paymentAuthorized",
+                    "automaticPosting",
+                    "manualReviewRequired"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "containsRawValues": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "dataModified": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "paymentAuthorized": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "automaticPosting": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "manualReviewRequired": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "diagnostics": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "code": {
+                            "type": "string"
+                          },
+                          "severity": {
+                            "type": "string"
+                          },
+                          "hint": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": true
+                      }
+                    }
+                  },
+                  "additionalProperties": true
+                },
+                "example": {
+                  "version": "0.3.2-finance-pilot-b-local",
+                  "containsRawValues": false,
+                  "dataModified": false,
+                  "paymentAuthorized": false,
+                  "automaticPosting": false,
+                  "taxCorrectnessVerified": false,
+                  "manualReviewRequired": true,
+                  "spreadsheetExportSafetyVerified": false,
+                  "status": "DIFFERENCES_FOUND",
+                  "matchingPolicy": "EXACT_UNIQUE_REFERENCE_ONLY",
+                  "containsComputedDelta": false,
+                  "reviewAudit": {
+                    "profile": "FINANCE_PAIR_V1",
+                    "evidenceScope": "SUPPLIED_ROWS_ONLY",
+                    "claimRows": 1,
+                    "statementRows": 1,
+                    "referenceGroups": 1,
+                    "alignedGroups": 0,
+                    "knownDifferenceCount": 1,
+                    "unknownGroups": 0,
+                    "sourceErrorCount": 0,
+                    "detailsTruncated": false,
+                    "sourceAuthenticityVerified": false,
+                    "coverageIndependentlyVerified": false,
+                    "crossBatchHistoryApplied": false,
+                    "auditSigned": false,
+                    "spreadsheetExportSafetyVerified": false,
+                    "signedMoneyLiteralCount": 0,
+                    "summaryDigest": "d84c91bfa19deed12b3e0516a24c88937b31a1cf2aeda320a964be72665a582a"
+                  },
+                  "claim": {
+                    "available": true,
+                    "profile": "claim",
+                    "rows": 1,
+                    "signedMoneyLiteralCount": 0,
+                    "spreadsheetExportSafetyVerified": false,
+                    "valid": true,
+                    "invalidRows": 0,
+                    "suspectedDuplicateRows": 0,
+                    "errors": 0,
+                    "warnings": 0,
+                    "counts": {},
+                    "diagnostics": [],
+                    "diagnosticsTruncated": false
+                  },
+                  "statement": {
+                    "available": true,
+                    "profile": "statement",
+                    "rows": 1,
+                    "signedMoneyLiteralCount": 0,
+                    "spreadsheetExportSafetyVerified": false,
+                    "valid": true,
+                    "invalidRows": 0,
+                    "suspectedDuplicateRows": 0,
+                    "errors": 0,
+                    "warnings": 0,
+                    "counts": {},
+                    "diagnostics": [],
+                    "diagnosticsTruncated": false
+                  },
+                  "referenceGroups": 1,
+                  "alignedGroups": 0,
+                  "unknownGroups": 0,
+                  "knownDifferenceCount": 1,
+                  "diagnosticCount": 1,
+                  "diagnosticCounts": {
+                    "FIN_TOTAL_DIFFERENCE": 1
+                  },
+                  "diagnostics": [
+                    {
+                      "severity": "difference",
+                      "code": "FIN_TOTAL_DIFFERENCE",
+                      "hint": "Review exact same-currency gross difference at these fields and independently confirm source documents.",
+                      "claim": {
+                        "row": 1,
+                        "field": 7,
+                        "fieldBasis": "source"
+                      },
+                      "statement": {
+                        "row": 1,
+                        "field": 7,
+                        "fieldBasis": "source"
+                      },
+                      "direction": "STATEMENT_HIGHER"
+                    }
+                  ],
+                  "diagnosticsTruncated": false,
+                  "alignedLinks": [],
+                  "alignedLinksTruncated": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input shape"
+          },
+          "413": {
+            "description": "Document or result exceeds local size limit"
+          },
+          "503": {
+            "description": "Public service unavailable"
+          }
+        }
+      }
+    }
+  }
+}
