@@ -40,3 +40,29 @@ Diagnostics count individual findings, not necessarily unique rows. Reconciliati
 If issues are enabled, suggestions about document structure, diagnostic clarity, and reconciliation workflow are welcome. Use only invented, non-identifying examples. **Do not post customer records, actual invoices, statements, personal information, credentials or confidential business details.** This preview is not a support channel for real financial data and does not guarantee a response time.
 
 See [NOTICE](NOTICE.md) for use and availability terms.
+
+
+## VITAJU product catalogue and current feedback
+
+- [Explore all twelve VITAJU Guard previews](https://github.com/VITAJU-Nick/VITAJU-Nick#vitaju--guard-series).
+- [Read the existing synthetic example](validate-request.json). This is a documentation illustration, not a live API or customer result.
+- [Share workflow feedback or documentation issues](https://github.com/VITAJU-Nick/importguard-preview/issues). This is the current GitHub feedback route, superseding any earlier proposed or conditional route above.
+
+Feedback is voluntary: tell us what workflow you would want to review and what outcome would help. Use invented examples only; never share customer records, private configurations, credentials or personal information.
+
+## Safe one-minute walkthrough | 安全體驗範例
+
+No endpoint, account, upload, payment or real data. Compare the invented CSV-shaped illustration below with the existing synthetic JSON request and saved illustrative response. This CSV illustration is not a newly executed test.
+
+```csv
+record_id,reference_id,counterparty_id,date,currency,kind,total,net,tax
+demo-claim-001,DEMO-REF-001,demo-supplier-001,2026-11-15,USD,charge,105.00,100.00,5.00
+demo-claim-002,DEMO-REF-002,demo-supplier-001,2026-02-30,USD,charge,105.00,100.00,5.00
+```
+
+1. Find the impossible date (February 30) in row 2.
+2. Compare [saved request](validate-request.json) with [saved response](validate-response.json); read the row-level date diagnostic.
+3. Explore the separately documented [reconciliation input](reconcile-request.json) and [output](reconcile-response.json).
+4. Share what would help your workflow using the GitHub Issues link above, without sharing workplace documents.
+
+This is a synthetic, read-only demonstration. It is not a public live service and does not prove production readiness.
